@@ -1,0 +1,49 @@
+# Binaries and executables
+*.exe
+*.pdb
+*.ilk
+*.tlog
+*.obj
+*.lib
+*.dll
+*.sys
+
+# Build outputs
+build_*
+*_output.txt
+*_err.txt
+
+# Cache and temporary files
+*.bak.txt
+*.cache
+*.log
+
+# User specific files
+.ns_fix.py
+.opencode.json
+.pfx_dump.txt
+
+# Executable outputs
+marvel-esp_new.exe
+marvel-esp_old.exe
+marvel-esp-diag.exe
+marvel-esp-ui.exe
+marvel-esp.exe
+mrv_fix.exe
+probe_link.exe
+probe_offaudit.exe
+probe_psfix.exe
+
+# Release pipeline
+release/
+
+# IDE files
+.vscode/
+.idea/
+
+# Offsets cache files
+marvel-esp_offsets_cache*.txt
+
+# Directories
+obj/
+tools/
