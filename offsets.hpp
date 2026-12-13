@@ -1,78 +1,13 @@
-/*
- *===============================================================================
- *   Modulo:  offsets.hpp
- *   Projeto: MarvelRivalsOffsets - Marvel Rivals memory offsets research
- *   Autor:  Rodrigo Fernandes (Custom Research)
- *   Build:  S10.5 (5.3.2-3922109) - 2026-12-06
- *   Descricao:  This header contains all verified memory offsets for
- *             Marvel Rivals (Epic Games/NetEase).  Cada offset foi validado
- *             atraves de reflexao viva (probe_reflect), dumps de SDK e testes
- *             em tempo de execucao.  Reorganizado para facilitar a navegacao
- *             e entendimento completo (ponta-a-ponta) de toda a estrutura de
- *             memoria do jogo.
- *===============================================================================
- */
-
 #pragma once
 
 #include <cstdint>
 #include <array>
 #include <cstddef>
 
-/*
- *===============================================================================
- *   SECCAO 1: Engine Globals e Estruturas Fundamentais
- *===============================================================================
- *
- *   Estes offsets sao globais do motore e nao mudam entre builds normais.
- *   Sao o ponto de partida para qualquer probe ou leitura de memoria.
- *
- *   Referencia: Engine/Internal/Globals.hpp (UE5)
- *===============================================================================
- */
 
 namespace Off {
-// -------------------------------------------------------
-// GObjects - Tabela global de objetos do engine
-// -------------------------------------------------------
-// Endereco: 0x0FB90830
-// Tamanho do chunk: 0x20000 bytes (32KB)
-// Tamanho de cada item: 0x20 bytes (32 bytes)
-// Item structure:
-//   - 0x00: Ponteiro para proximo objeto (next)
-//   - 0x08: Hash ou indice do nome
-//   - 0x10: Flags do objeto
-//
-// Observacao: A estrutura GObjects e usada por probes/dumps para
-// iterar sobre todos os objetos do jogo. O chunk size e fixo nesta build.
-// Caso o jogo receba um patch, o fingerprint do exe mudara e o auto_update.hpp
-// fara o re-scan e re-gravacao do cache automaticamente.
-//
     constexpr uintptr_t GObjects      = 0x0FB90830;
-// -------------------------------------------------------
-// AppendString - Funcao interna de append de string
-// -------------------------------------------------------
-// Endereco: 0x00FBCE50
-// Indice da tabela de eventos: 0x56
-//
-// Observacao: Usado internamente pelo engine para concatenacao de strings.
-// Apenas probes/dumps utilizam este offset.
-//
     constexpr uintptr_t AppendString  = 0x00FBCE50;
-// -------------------------------------------------------
-// GNames - Pool de nomes do motore (NamePool)
-// -------------------------------------------------------
-// Endereco base: 0x0FAFD8C0
-// Observacao: GNames e mutable - o fingerprint do exe do jogo muda (patch)
-// e o auto_update.hpp re-escaneia no boot quando o fingerprint do exe do
-// jogo muda e regrava em cache. O antigo GNames (0x0FA9DCA8) estava MORTO --
-// tudo zero. Use sempre o valor atual deste header.
-//
-// Design: O NamePool consiste em:
-//   - Cabeca em 0x0FAFD8C0
-//   - MaxChunkIndex em +0x08
-//   - ByteCursor em +0x0C
-//   - Array de ponteiros de bloco em +0x10
 //
     inline uintptr_t GNames           = 0x0FAFD8C0;
     inline uintptr_t NamePool         = 0x0FAFD8C0;
